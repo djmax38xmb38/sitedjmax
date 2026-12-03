@@ -1,1 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DJ MAX, DJ pour vos soirées</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0718;--card:#161029;--line:#2d2350;--txt:#f5f2ff;--mut:#b4abd3;--pink:#ff2fb3;--orange:#ff8a1f;--blue:#00b6ff;--green:#7ed957;--yellow:#ffd600}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:9;background:#0b0718ee;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 4vw;gap:12px}
+.brand{font:800 1.1rem Unbounded,sans-serif;color:var(--yellow);text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+.menu a{text-decoration:none;color:var(--mut);font-weight:600}.menu a:hover{color:var(--txt)}
+section,header,footer{padding:70px 4vw;max-width:1150px;margin:auto}
+.sub{color:var(--mut);margin-bottom:28px}
+header{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;min-height:80vh}
+header h1{font-size:clamp(2.2rem,6vw,4.2rem)}
+.grad{background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 0 35px #ff2fb366);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.btn{display:inline-block;border:0;border-radius:40px;padding:13px 24px;font:800 1rem Manrope,sans-serif;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,var(--pink),var(--orange));color:#14081f}
+.btn.alt{background:transparent;color:var(--txt);border:2px solid var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.eq{display:flex;gap:5px;align-items:flex-end;height:60px;margin-top:36px}
+.eq i{flex:1;max-width:12px;border-radius:4px;background:linear-gradient(var(--blue),var(--pink));animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{height:10%}to{height:100%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);border-color:var(--pink)}
+.card b{display:block;font:600 1.05rem Unbounded,sans-serif;margin:8px 0}
+.card p{color:var(--mut)}.ico{font-size:2.2rem}
+.deck{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+.vinyl{width:170px;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle,var(--yellow) 0 12%,#000 13% 15%,var(--orange) 16% 30%,transparent 31%),repeating-radial-gradient(circle,#111 0 3px,#2a2a33 4px 5px);position:relative}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#fff3,transparent 25%,transparent 50%,#fff3,transparent 75%)}
+.spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad{aspect-ratio:1.5;border:0;border-radius:14px;font:800 .9rem Manrope,sans-serif;color:#14081f;cursor:pointer;background:var(--c)}
+.pad.on,.pad:active{filter:brightness(1.5);transform:scale(.94)}
+form,.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:600;font-size:.9rem;min-width:0}
+input,select,textarea{width:100%;margin-top:5px;background:#0b0718;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;color-scheme:dark}
+.full{grid-column:1/-1}
+.opt{display:flex;gap:10px;align-items:center;font-weight:400;margin:4px 0}.opt input{width:auto;margin:0;accent-color:var(--pink)}
+.total{font:800 2.6rem Unbounded,sans-serif;color:var(--yellow)}
+pre{white-space:pre-wrap;font:.9rem/1.5 ui-monospace,monospace;background:#0b0718;border-radius:12px;padding:14px;margin-top:14px;user-select:all}
+.note{font-size:.85rem;color:var(--mut);margin-top:10px}
+.shop{text-align:center;background:linear-gradient(135deg,#3b1060,#082d55);border-radius:28px;padding:46px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}.chips span{border:1px solid #fff4;border-radius:30px;padding:6px 16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}summary{cursor:pointer;font-weight:800}
+details p{color:var(--mut);margin-top:8px}
+footer{text-align:center;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:780px){header,.two{grid-template-columns:1fr}.logo{order:-1;max-width:280px}.deck{grid-template-columns:1fr;justify-items:center}.pads{width:100%}.fields{grid-template-columns:1fr}nav{flex-direction:column;align-items:stretch}section,header{padding-top:50px;padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="#top">DJ MAX</a><div class="menu"><a href="#prestations">Prestations</a><a href="#materiel">Matériel</a><a href="#tarifs">Tarifs</a><a href="#mix">Mixe !</a><a href="#devis">Devis</a><a href="#boutique">Boutique</a><a href="#contact">Contact</a></div></nav>
 
+<header id="top">
+ <div>
+  <h1>Votre soirée,<br><span class="grad">volume MAX.</span></h1>
+  <p class="sub" style="margin-top:16px">DJ MAX anime vos anniversaires, mariages et fêtes autour de Grenoble (38), avec remix en live et show lumière.</p>
+  <div class="row"><a class="btn" href="#devis">Calculer mon devis</a><a class="btn alt" href="#contact">Me contacter</a></div>
+  <div class="eq" id="eq" aria-hidden="true"></div>
+ </div>
+ <img class="logo" src="logo.png" alt="Logo DJ MAX : casque et platines multicolores">
+</header>
+
+<section id="prestations"><h2>Prestations</h2><p class="sub">Je m'adapte à chaque client, à ses goûts et à son événement. Passionné par le DJing, je mets cette passion au service de votre fête.</p>
+<div class="grid">
+ <div class="card"><div class="ico">🎂</div><b>Anniversaire</b><p>Vos titres préférés et le moment gâteau en musique.</p></div>
+ <div class="card"><div class="ico">💍</div><b>Mariage</b><p>Du vin d'honneur jusqu'au bout de la piste de danse.</p></div>
+ <div class="card"><div class="ico">🏢</div><b>Entreprise et association</b><p>Fêtes, inaugurations, soirées de fin d'année.</p></div>
+ <div class="card"><div class="ico">🎉</div><b>Soirée à thème</b><p>Années 80, disco, électro, tropical : choisissez votre univers.</p></div>
+</div></section>
+
+<section id="materiel"><h2>Mon matériel</h2><p class="sub">Le son et la lumière de la soirée.</p><div class="grid" id="gear"></div></section>
+
+<section id="tarifs"><h2>Tarifs</h2><p class="sub">Applicables à partir du 30/10/2026, prix TTC en euros.</p>
+<div class="grid">
+<div class="card"><b>DJ basique</b><p>Remix en live, show lumière compris<br>3 € l'heure<br>8 € la demi-journée<br>15 € la journée</p></div>
+<div class="card"><b>DJ animateur</b><p>Participation du public, show lumière compris (forfait DJ basique non compris)<br>2 € l'heure<br>6 € la demi-journée<br>10 € la journée</p></div>
+<div class="card"><b>Effets spéciaux</b><p>Fumée (1 max.) : 1,50 € la recharge<br>Étincelles, intérieur et extérieur (2 bases max.) : 5 € la cartouche<br>Bulles (1 max.) : 1 € la recharge</p></div>
+<div class="card"><b>Animations</b><p>Blind test : 2 €<br>Karaoké : 4 €<br>Jeu sur mesure : sur devis</p></div>
+<div class="card"><b>Cautions</b><p>Lumières, 1 à 2 projecteurs : offerte<br>Plus de 2 projecteurs : 20 € par projecteur<br>Enceintes : 50 € par enceinte<br>Effets spéciaux : 15 € par machine</p><p class="note">Aucune empreinte bancaire. Ce sont les montants maximaux demandés en cas de dégradation ou de casse.</p></div>
+</div></section>
+
+<section id="mix"><h2>À vous de mixer</h2><p class="sub">Lancez le disque, puis tapez sur les pads (ou les touches 1 à 6).</p>
+<div class="panel deck">
+ <button class="vinyl" id="v1" aria-label="Lancer ou arrêter le beat"></button>
+ <div class="pads" id="pads"></div>
+ <label style="width:150px">Tempo : <span id="bpmv">120</span> BPM<input type="range" id="bpm" min="80" max="150" value="120"></label>
+</div></section>
+
+<section id="devis"><h2>Générateur de devis</h2><p class="sub">Remplissez le formulaire : le prix se calcule en direct.</p>
+<div class="two">
+ <form id="quote">
+  <div class="fields">
+   <label>Votre nom<input id="nom" required autocomplete="name"></label>
+   <label>E-mail ou téléphone<input id="coord" required></label>
+   <label>Type d'événement<select id="type"></select></label>
+   <label>Date<input type="date" id="date" required></label>
+   <label>Formule<select id="formule"><option value="0">À l'heure</option><option value="1">Demi-journée</option><option value="2">Journée</option></select></label>
+   <label>Nombre d'heures (si à l'heure)<input type="number" id="heures" min="1" max="12" value="4"></label>
+   <label>Nombre d'invités<input type="number" id="invites" min="1" max="1000" value="50"></label>
+   <label class="full">Lieu (ville)<input id="lieu" required></label>
+   <div class="full"><label>Prestations musicales</label><div id="prestas"></div></div>
+   <div class="full"><label>Animations</label><div id="options"></div></div>
+   <label>Recharges de fumée<input type="number" class="sup" data-k="0" min="0" max="50" value="0"></label>
+   <label>Cartouches d'étincelles<input type="number" class="sup" data-k="1" min="0" max="50" value="0"></label>
+   <label>Recharges de bulles<input type="number" class="sup" data-k="2" min="0" max="50" value="0"></label>
+   <label class="full">Musiques souhaitées, à éviter, remarques<textarea id="msg" rows="3"></textarea></label>
+  </div>
+  <div class="row"><button class="btn">Générer mon devis</button></div>
+ </form>
+ <div class="panel" aria-live="polite">
+  <p>Estimation</p><div class="total" id="total"></div>
+  <p id="count" class="note"></p>
+  <p class="note">Estimation TTC, hors cautions et jeu sur mesure. Le devis est confirmé par DJ MAX.</p>
+  <div id="result" hidden><pre id="text"></pre><div class="row"><button class="btn" type="button" data-copy="text">Copier</button><a class="btn alt" id="mail">Ouvrir mon e-mail</a></div><p class="note" id="sendnote"></p></div>
+ </div>
+</div></section>
+
+<section id="boutique"><div class="shop"><h2>La boutique DJ MAX</h2>
+<div class="chips"><span>Textile</span><span>Accessoires</span><span>Cartes à collectionner</span><span>Album</span></div>
+<a class="btn" href="https://693850231e2a5.site123.me/" target="_blank" rel="noopener">Visiter la boutique ↗</a></div></section>
+
+<section><h2>Questions fréquentes</h2>
+<details><summary>Comment réserver ?</summary><p>Remplissez le générateur de devis, puis envoyez-le à l'adresse indiquée. La date est réservée après confirmation par DJ MAX.</p></details>
+<details><summary>Comment payer ?</summary><p>Par virement bancaire, chèque (ordre communiqué avec le devis) ou espèces.</p></details>
+<details><summary>Puis-je choisir les musiques ?</summary><p>Oui : indiquez vos envies, et les titres à éviter, dans la demande de devis.</p></details>
+<details><summary>Le prix affiché est-il définitif ?</summary><p>Non, c'est une estimation. Le devis final est confirmé par DJ MAX.</p></details>
+</section>
+
+<section id="contact"><h2>Contact</h2><p class="sub">Une question, une date à vérifier ?</p>
+<div class="two">
+ <form id="cform"><label>Votre nom<input id="cnom" required></label><label style="margin-top:12px">Votre message<textarea id="cmsg" rows="5" required></textarea></label>
+  <div class="row"><button class="btn">Préparer le message</button></div>
+  <div id="cres" hidden><pre id="ctext"></pre><div class="row"><button class="btn" type="button" data-copy="ctext">Copier</button><a class="btn alt" id="cmail">Ouvrir mon e-mail</a></div></div></form>
+ <div class="panel" id="infos"></div>
+</div></section>
+
+<footer>© 2026 DJ MAX · <a href="https://693850231e2a5.site123.me/" target="_blank" rel="noopener">Boutique</a></footer>
+
+<script>
+/* ========= À MODIFIER : TES INFOS ========= */
+const CONFIG={
+ email:"maxens.gv@djmax38.com", telephone:"", ville:"Grenoble et ses alentours (38)", reseaux:"",
+ prestations:{"DJ basique":[3,8,15],"DJ animateur":[2,6,10]},   // heure, demi-journée, journée
+ types:["Anniversaire","Mariage","Entreprise / association","Soirée à thème","Autre"],
+ supplements:[["Recharges de fumée",1.5],["Cartouches d'étincelles",5],["Recharges de bulles",1]],
+ options:{"Blind test":2,"Karaoké":4,"Jeu sur mesure":null},   // null = sur devis
+ materiel:[["🎛️","Contrôleur","Pioneer DJ (AlphaTheta) DDJ-FLX2"],["🔊","Enceintes","JBL 200 W"],["🎤","Micro","Micro filaire TONOR"],["💡","Lyres","Beam et wash"],["🌈","PAR LED","Couleurs d'ambiance"],["✨","Étincelles","Machine d'intérieur et d'extérieur"],["💨","Fumée","Machine à fumée"],["🫧","Bulles","Machine à bulles"]]
+};
+/* ========================================== */
+const $=id=>document.getElementById(id);
+const el=(tag,txt,parent)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;parent.appendChild(e);return e};
+for(let i=0;i<28;i++){const b=el('i','',$('eq'));b.style.animationDuration=(.4+Math.random()*.8)+'s';b.style.animationDelay=-Math.random()+'s'}
+CONFIG.materiel.forEach(([i,n,d])=>{const c=el('div','',$('gear'));c.className='card';el('div',i,c).className='ico';el('b',n,c);el('p',d,c)});
+CONFIG.types.forEach(t=>el('option',t,$('type')));
+const check=(parent,value,label,on)=>{const l=el('label','',$(parent));l.className='opt';const c=el('input','',l);c.type='checkbox';c.value=value;c.checked=on;el('span',label,l)};
+Object.keys(CONFIG.prestations).forEach((n,i)=>check('prestas',n,n,i===0));
+Object.entries(CONFIG.options).forEach(([n,p])=>check('options',n,n+(p===null?' (sur devis)':' (+'+p+' €)'),false));
+const euro=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0})+' €';
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());$('date').min=today.toISOString().slice(0,10);
+
+function calc(){
+ const f=+$('formule').value;
+ const h=Math.min(12,Math.max(1,Math.round(+$('heures').value)||1));
+ const checked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(c=>c.value);
+ const prestas=checked('prestas'),opts=checked('options');
+ const sups=[...document.querySelectorAll('.sup')].map(i=>[...CONFIG.supplements[i.dataset.k],Math.min(50,Math.max(0,Math.round(+i.value)||0))]).filter(x=>x[2]);
+ const total=prestas.reduce((s,n)=>s+CONFIG.prestations[n][f]*(f?1:h),0)+opts.reduce((s,o)=>s+(CONFIG.options[o]||0),0)+sups.reduce((s,x)=>s+x[1]*x[2],0);
+ return{prestas,opts,sups,total,duree:f===0?h+' h':f===1?'demi-journée':'journée'};
+}
+function update(){
+ $('heures').disabled=$('formule').value!=='0';
+ $('total').textContent=euro(calc().total);
+ const d=$('date').value;
+ const n=d?Math.round((new Date(d)-new Date($('date').min))/864e5):-1;
+ $('count').textContent=n>0?'Plus que '+n+' jour'+(n>1?'s':'')+' avant la fête !':n===0?"C'est pour aujourd'hui !":'';
+}
+$('quote').addEventListener('input',()=>{update();$('result').hidden=true});
+function mailLink(a,subject,body){
+ if(CONFIG.email){a.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.hidden=false}else a.hidden=true;
+}
+$('quote').addEventListener('submit',e=>{
+ e.preventDefault();const{prestas,opts,sups,total,duree}=calc();
+ if(!prestas.length&&!opts.length){$('count').textContent='Choisissez au moins une prestation ou une animation.';return}
+ const t=['DEMANDE DE DEVIS - DJ MAX','Nom : '+$('nom').value,'Contact : '+$('coord').value,'Événement : '+$('type').value,'Date : '+$('date').value.split('-').reverse().join('/'),'Prestations : '+(prestas.join(', ')||'aucune'),'Durée : '+duree,'Invités : '+$('invites').value,'Lieu : '+$('lieu').value,'Animations : '+(opts.join(', ')||'aucune'),'Effets : '+(sups.map(x=>x[0]+' x'+x[2]).join(', ')||'aucun'),'Remarques : '+($('msg').value||'-'),'Estimation TTC (hors cautions) : '+euro(total)+(opts.includes('Jeu sur mesure')?' + jeu sur devis':'')].join('\n');
+ $('text').textContent=t;$('result').hidden=false;mailLink($('mail'),'Demande de devis DJ MAX',t);
+ $('sendnote').textContent=CONFIG.email?'Rien n\'est envoyé automatiquement. Envoyez ce texte à '+CONFIG.email:"Rien n'est envoyé automatiquement : copiez ce texte et transmettez-le à DJ MAX.";
+});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const t='Bonjour DJ MAX,\n'+$('cmsg').value+'\n\n'+$('cnom').value;$('ctext').textContent=t;$('cres').hidden=false;mailLink($('cmail'),'Message pour DJ MAX',t)});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copié ✓'}catch{b.textContent='Sélectionnez le texte'}setTimeout(()=>b.textContent='Copier',2000)});
+[["E-mail",CONFIG.email],["Téléphone",CONFIG.telephone],["Zone d'intervention",CONFIG.ville],["Réseaux",CONFIG.reseaux]].forEach(([k,v])=>{if(!v)return;const p=el('p','',$('infos'));el('strong',k+' : ',p);el('span',v,p)});
+update();
+
+/* Sons synthétisés */
+let ac,timer,step=0;
+function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
+function tone(f1,f2,d,type='sine',v=.5){const a=ctx(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d)}
+function noise(d,f,v=.4){const a=ctx(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),h=a.createBiquadFilter(),g=a.createGain();s.buffer=b;h.type='highpass';h.frequency.value=f;g.gain.value=v;s.connect(h).connect(g).connect(a.destination);s.start()}
+const sounds=[["KICK",'--pink',()=>tone(150,40,.35,'sine',.9)],["SNARE",'--orange',()=>noise(.2,1200)],["HI-HAT",'--yellow',()=>noise(.06,7000)],["KLAXON",'--green',()=>{[0,170,340].forEach(m=>setTimeout(()=>tone(466,440,.15,'sawtooth',.2),m))}],["LASER",'--blue',()=>tone(1800,100,.4,'square',.15)],["BASSE",'--pink',()=>tone(70,55,.5,'triangle',.7)]];
+sounds.forEach(([n,c,play],i)=>{const b=el('button',n,$('pads'));b.className='pad';b.style.setProperty('--c','var('+c+')');b.onclick=()=>{play();b.classList.add('on');setTimeout(()=>b.classList.remove('on'),120)}});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const b=$('pads').children[+e.key-1];if(b)b.click()});
+function tick(){sounds[2][2]();if(step%2==0)sounds[0][2]();if(step%4==2)sounds[1][2]();step++;timer=setTimeout(tick,30000/$('bpm').value)}
+$('v1').onclick=()=>{if(timer){clearTimeout(timer);timer=null}else{step=0;tick()}$('v1').classList.toggle('spin',!!timer)};
+$('bpm').oninput=()=>$('bpmv').textContent=$('bpm').value;
+</script>
+</body>
+</html>
