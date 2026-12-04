@@ -57,12 +57,44 @@ pre{white-space:pre-wrap;font:.9rem/1.5 ui-monospace,monospace;background:#0b071
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}summary{cursor:pointer;font-weight:800}
 details p{color:var(--mut);margin-top:8px}
 footer{text-align:center;color:var(--mut);border-top:1px solid var(--line)}
-@media(max-width:780px){header,.two{grid-template-columns:1fr}.logo{order:-1;max-width:280px}.deck{grid-template-columns:1fr;justify-items:center}.pads{width:100%}.fields{grid-template-columns:1fr}nav{flex-direction:column;align-items:stretch}section,header{padding-top:50px;padding-bottom:50px}}
+@media(max-width:780px){header,.two{grid-template-columns:1fr}.logo{order:-1;max-width:280px}.deck{grid-template-columns:1fr;justify-items:center}.pads{width:100%}.fields{grid-template-columns:1fr}section,header{padding-top:50px;padding-bottom:50px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* Menu, animations, mobile */
+.burger,.up{display:none}
+.menu a.actif{color:var(--yellow)}
+#intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;cursor:pointer;animation:sortie .6s 2s forwards}
+#intro img{width:min(65vw,300px);animation:arrivee 1.1s cubic-bezier(.2,1.5,.4,1) both}
+#intro .barre{width:min(55vw,240px);height:6px;border-radius:6px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--green),var(--blue));transform-origin:left;animation:charge 1.9s ease-in-out both}
+@keyframes arrivee{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
+@keyframes charge{from{transform:scaleX(0)}}
+@keyframes sortie{to{opacity:0;visibility:hidden;transform:scale(1.15)}}
+section{transition:opacity .7s,transform .7s}
+section.cache{opacity:0;transform:translateY(35px)}
+.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center;text-decoration:none;font-size:1.4rem;font-weight:800;color:#14081f;background:var(--yellow)}
+.up.voir{display:flex}
+@media(max-width:860px){
+ nav{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .burger{display:block;background:none;border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:1.5rem;width:46px;height:44px;cursor:pointer}
+ .menu{display:none;width:100%;flex-direction:column;gap:0;max-height:calc(100vh - 75px);overflow-y:auto}
+ .menu.ouvert{display:flex}
+ .menu a{padding:12px 4px;border-top:1px solid var(--line)}
+}
+@media(max-width:780px){
+ header{min-height:0;text-align:center;padding-top:30px}
+ header .row,header .eq{justify-content:center}
+ header .btn{width:100%;text-align:center}
+ form .btn,.panel .btn{width:100%;text-align:center}
+ input,select,textarea{font-size:16px}
+ form,.panel{padding:18px}
+ .pad{aspect-ratio:1.2;touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){#intro{display:none}section.cache{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav><a class="brand" href="#top">DJ MAX</a><div class="menu"><a href="#prestations">Prestations</a><a href="#materiel">Matériel</a><a href="#tarifs">Tarifs</a><a href="#mix">Mixe !</a><a href="#devis">Devis</a><a href="#boutique">Boutique</a><a href="#contact">Contact</a></div></nav>
+<div id="intro" aria-hidden="true"><img src="logo.png" alt=""><div class="barre"></div></div>
+<nav><a class="brand" href="#top">DJ MAX</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><div class="menu" id="menu"><a href="evenements.html">Évènements</a><a href="#prestations">Prestations</a><a href="#materiel">Matériel</a><a href="#tarifs">Tarifs</a><a href="#mix">Mixer</a><a href="#devis">Devis</a><a href="#boutique">Boutique</a><a href="#contact">Contact</a></div></nav>
 
 <header id="top">
  <div>
@@ -73,6 +105,8 @@ footer{text-align:center;color:var(--mut);border-top:1px solid var(--line)}
  </div>
  <img class="logo" src="logo.png" alt="Logo DJ MAX : casque et platines multicolores">
 </header>
+
+<section id="annonce"><div class="shop"><h2>Soirée du jour de l'an 🎆</h2><p>Jeudi 31 décembre 2026</p><div class="row" style="justify-content:center"><a class="btn" href="evenements.html">Voir l'affiche et le programme</a></div></div></section>
 
 <section id="prestations"><h2>Prestations</h2><p class="sub">Je m'adapte à chaque client, à ses goûts et à son événement. Passionné par le DJing, je mets cette passion au service de votre fête.</p>
 <div class="grid">
@@ -148,6 +182,7 @@ footer{text-align:center;color:var(--mut);border-top:1px solid var(--line)}
  <div class="panel" id="infos"></div>
 </div></section>
 
+<a class="up" id="up" href="#top" aria-label="Retour en haut">↑</a>
 <footer>© 2026 DJ MAX · <a href="https://693850231e2a5.site123.me/" target="_blank" rel="noopener">Boutique</a></footer>
 
 <script>
@@ -215,6 +250,22 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
 function tick(){sounds[2][2]();if(step%2==0)sounds[0][2]();if(step%4==2)sounds[1][2]();step++;timer=setTimeout(tick,30000/$('bpm').value)}
 $('v1').onclick=()=>{if(timer){clearTimeout(timer);timer=null}else{step=0;tick()}$('v1').classList.toggle('spin',!!timer)};
 $('bpm').oninput=()=>$('bpmv').textContent=$('bpm').value;
+
+/* Intro, menu et apparitions */
+$('intro').onclick=()=>$('intro').remove();
+setTimeout(()=>{const i=$('intro');if(i)i.remove()},2700);
+const menu=on=>{$('menu').classList.toggle('ouvert',on);$('burger').setAttribute('aria-expanded',on);$('burger').textContent=on?'✕':'☰'};
+$('burger').onclick=()=>menu(!$('menu').classList.contains('ouvert'));
+$('menu').addEventListener('click',e=>{if(e.target.tagName==='A')menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function defile(){
+ let actif='';
+ document.querySelectorAll('section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*.92)s.classList.remove('cache');if(r.top<150&&r.bottom>150)actif=s.id});
+ $('menu').querySelectorAll('a').forEach(a=>a.classList.toggle('actif',a.hash==='#'+actif));
+ $('up').classList.toggle('voir',scrollY>600);
+}
+document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top>innerHeight)s.classList.add('cache')});
+addEventListener('scroll',defile,{passive:true});addEventListener('resize',defile);defile();
 </script>
 </body>
 </html>

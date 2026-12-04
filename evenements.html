@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évènements à venir, DJ MAX</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0718;--card:#161029;--line:#2d2350;--txt:#f5f2ff;--mut:#b4abd3;--pink:#ff2fb3;--orange:#ff8a1f;--blue:#00b6ff;--green:#7ed957;--yellow:#ffd600}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:9;background:#0b0718ee;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 4vw;gap:12px}
+.brand{font:800 1.1rem Unbounded,sans-serif;color:var(--yellow);text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+.menu a{text-decoration:none;color:var(--mut);font-weight:600}.menu a:hover{color:var(--txt)}
+section,header,footer{padding:70px 4vw;max-width:1150px;margin:auto}
+.sub{color:var(--mut);margin-bottom:28px}
+header{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;min-height:80vh}
+header h1{font-size:clamp(2.2rem,6vw,4.2rem)}
+.grad{background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 0 35px #ff2fb366);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.btn{display:inline-block;border:0;border-radius:40px;padding:13px 24px;font:800 1rem Manrope,sans-serif;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,var(--pink),var(--orange));color:#14081f}
+.btn.alt{background:transparent;color:var(--txt);border:2px solid var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.eq{display:flex;gap:5px;align-items:flex-end;height:60px;margin-top:36px}
+.eq i{flex:1;max-width:12px;border-radius:4px;background:linear-gradient(var(--blue),var(--pink));animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{height:10%}to{height:100%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);border-color:var(--pink)}
+.card b{display:block;font:600 1.05rem Unbounded,sans-serif;margin:8px 0}
+.card p{color:var(--mut)}.ico{font-size:2.2rem}
+.deck{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+.vinyl{width:170px;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle,var(--yellow) 0 12%,#000 13% 15%,var(--orange) 16% 30%,transparent 31%),repeating-radial-gradient(circle,#111 0 3px,#2a2a33 4px 5px);position:relative}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#fff3,transparent 25%,transparent 50%,#fff3,transparent 75%)}
+.spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad{aspect-ratio:1.5;border:0;border-radius:14px;font:800 .9rem Manrope,sans-serif;color:#14081f;cursor:pointer;background:var(--c)}
+.pad.on,.pad:active{filter:brightness(1.5);transform:scale(.94)}
+form,.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:600;font-size:.9rem;min-width:0}
+input,select,textarea{width:100%;margin-top:5px;background:#0b0718;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;color-scheme:dark}
+.full{grid-column:1/-1}
+.opt{display:flex;gap:10px;align-items:center;font-weight:400;margin:4px 0}.opt input{width:auto;margin:0;accent-color:var(--pink)}
+.total{font:800 2.6rem Unbounded,sans-serif;color:var(--yellow)}
+pre{white-space:pre-wrap;font:.9rem/1.5 ui-monospace,monospace;background:#0b0718;border-radius:12px;padding:14px;margin-top:14px;user-select:all}
+.note{font-size:.85rem;color:var(--mut);margin-top:10px}
+.shop{text-align:center;background:linear-gradient(135deg,#3b1060,#082d55);border-radius:28px;padding:46px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}.chips span{border:1px solid #fff4;border-radius:30px;padding:6px 16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}summary{cursor:pointer;font-weight:800}
+details p{color:var(--mut);margin-top:8px}
+footer{text-align:center;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:780px){header,.two{grid-template-columns:1fr}.logo{order:-1;max-width:280px}.deck{grid-template-columns:1fr;justify-items:center}.pads{width:100%}.fields{grid-template-columns:1fr}section,header{padding-top:50px;padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* Menu, animations, mobile */
+.burger,.up{display:none}
+.menu a.actif{color:var(--yellow)}
+#intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;cursor:pointer;animation:sortie .6s 2s forwards}
+#intro img{width:min(65vw,300px);animation:arrivee 1.1s cubic-bezier(.2,1.5,.4,1) both}
+#intro .barre{width:min(55vw,240px);height:6px;border-radius:6px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--green),var(--blue));transform-origin:left;animation:charge 1.9s ease-in-out both}
+@keyframes arrivee{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
+@keyframes charge{from{transform:scaleX(0)}}
+@keyframes sortie{to{opacity:0;visibility:hidden;transform:scale(1.15)}}
+section{transition:opacity .7s,transform .7s}
+section.cache{opacity:0;transform:translateY(35px)}
+.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center;text-decoration:none;font-size:1.4rem;font-weight:800;color:#14081f;background:var(--yellow)}
+.up.voir{display:flex}
+@media(max-width:860px){
+ nav{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .burger{display:block;background:none;border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:1.5rem;width:46px;height:44px;cursor:pointer}
+ .menu{display:none;width:100%;flex-direction:column;gap:0;max-height:calc(100vh - 75px);overflow-y:auto}
+ .menu.ouvert{display:flex}
+ .menu a{padding:12px 4px;border-top:1px solid var(--line)}
+}
+@media(max-width:780px){
+ header{min-height:0;text-align:center;padding-top:30px}
+ header .row,header .eq{justify-content:center}
+ header .btn{width:100%;text-align:center}
+ form .btn,.panel .btn{width:100%;text-align:center}
+ input,select,textarea{font-size:16px}
+ form,.panel{padding:18px}
+ .pad{aspect-ratio:1.2;touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){#intro{display:none}section.cache{opacity:1;transform:none}}
+</style>
+<style>
+main{max-width:900px;margin:auto;padding:50px 4vw 70px}
+.event{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;margin-top:22px;animation:monte .8s both}
+.event:nth-of-type(2){animation-delay:.2s}
+.date{border-radius:16px;text-align:center;padding:18px 8px;color:#14081f;background:linear-gradient(135deg,var(--pink),var(--orange));font:800 2.6rem/1.1 Unbounded,sans-serif}
+.date span{display:block;font-size:.85rem}
+.event h2{font-size:1.35rem}.event.fini{opacity:.55}
+.affiche{grid-column:1/-1;display:block;width:100%;max-width:560px;height:auto;justify-self:center;border-radius:16px;box-shadow:0 0 40px #ff2fb355}
+.prog{grid-column:1/-1;text-align:center}.prog .chips{margin:12px 0}
+@keyframes monte{from{opacity:0;transform:translateY(30px)}}
+@media(max-width:600px){.event{grid-template-columns:1fr;text-align:center}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="index.html">DJ MAX</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><div class="menu" id="menu"><a class="actif" aria-current="page" href="evenements.html">Évènements</a><a href="index.html#prestations">Prestations</a><a href="index.html#materiel">Matériel</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#mix">Mixer</a><a href="index.html#devis">Devis</a><a href="index.html#boutique">Boutique</a><a href="index.html#contact">Contact</a></div></nav>
+<main>
+<h1>Évènements <span class="grad">à venir</span></h1>
+<article class="panel event" data-date="2026-12-18">
+ <div class="date">18<span>DÉC. 2026</span></div>
+ <div><h2>🎄 Soirée Noël</h2><p class="sub" style="margin:6px 0 0">18 décembre 2026</p></div>
+ 
+</article>
+<article class="panel event" data-date="2026-12-31">
+ <div class="date">31<span>DÉC. 2026</span></div>
+ <div><h2>🥂 Soirée réveillon du jour de l'an</h2><p class="sub" style="margin:6px 0 0">Jeudi 31 décembre 2026</p></div>
+ <div class="prog"><b>Au programme</b><div class="chips"><span>Blind test</span><span>Karaoké</span><span>DJ MAX aux platines</span><span>Soirée dansante</span></div><p>Spectacle pyrotechnique extérieur</p><p class="note">Annulé en cas de mauvais temps (pluie).</p></div>
+ <img class="affiche" src="affiche.jpg" width="1200" height="1697" alt="Affiche de la soirée du jour de l'an avec DJ MAX, jeudi 31 décembre">
+</article>
+<div class="row"><a class="btn" href="index.html#contact">Me contacter</a><a class="btn alt" href="index.html">Retour à l'accueil</a></div>
+</main>
+<footer>© 2026 DJ MAX</footer>
+<script>
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+b.onclick=()=>{const on=m.classList.toggle('ouvert');b.setAttribute('aria-expanded',on);b.textContent=on?'✕':'☰'};
+const d=new Date(),auj=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+document.querySelectorAll('.event').forEach(e=>{if(e.dataset.date<auj){e.classList.add('fini');e.querySelector('.sub').textContent+=' · Terminé'}});
+</script>
+</body>
+</html>
