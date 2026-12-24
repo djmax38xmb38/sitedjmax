@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Évènements à venir, DJ MAX</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0718;--card:#161029;--line:#2d2350;--txt:#f5f2ff;--mut:#b4abd3;--pink:#ff2fb3;--orange:#ff8a1f;--blue:#00b6ff;--green:#7ed957;--yellow:#ffd600}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -103,6 +103,7 @@ main{max-width:900px;margin:auto;padding:50px 4vw 70px}
 @keyframes monte{from{opacity:0;transform:translateY(30px)}}
 @media(max-width:600px){.event{grid-template-columns:1fr;text-align:center}}
 </style>
+<link rel="stylesheet" href="djmax.css">
 </head>
 <body>
 <nav><a class="brand" href="index.html">DJ MAX</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><div class="menu" id="menu"><a class="actif" aria-current="page" href="evenements.html">Évènements</a><a href="index.html#prestations">Prestations</a><a href="index.html#materiel">Matériel</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#mix">Mixer</a><a href="index.html#devis">Devis</a><a href="index.html#boutique">Boutique</a><a href="index.html#contact">Contact</a></div></nav>
@@ -132,5 +133,6 @@ b.onclick=()=>{const on=m.classList.toggle('ouvert');b.setAttribute('aria-expand
 const d=new Date(),auj=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
 document.querySelectorAll('.event').forEach(e=>{if(e.dataset.date<auj){e.classList.add('fini');e.querySelector('.sub').textContent+=' · Terminé'}});
 </script>
+<script src="djmax.js"></script>
 </body>
 </html>

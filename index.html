@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DJ MAX, DJ pour vos soirées</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0718;--card:#161029;--line:#2d2350;--txt:#f5f2ff;--mut:#b4abd3;--pink:#ff2fb3;--orange:#ff8a1f;--blue:#00b6ff;--green:#7ed957;--yellow:#ffd600}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -91,6 +91,7 @@ section.cache{opacity:0;transform:translateY(35px)}
 }
 @media(prefers-reduced-motion:reduce){#intro{display:none}section.cache{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="djmax.css">
 </head>
 <body>
 <div id="intro" aria-hidden="true"><img src="logo.png" alt=""><div class="barre"></div></div>
@@ -267,5 +268,6 @@ function defile(){
 document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top>innerHeight)s.classList.add('cache')});
 addEventListener('scroll',defile,{passive:true});addEventListener('resize',defile);defile();
 </script>
+<script src="djmax.js"></script>
 </body>
 </html>

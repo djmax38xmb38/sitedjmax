@@ -1,0 +1,44 @@
+/* DJ MAX : habillage */
+:root{--bg:#07040f;--card:#130c26cc;--line:#ffffff1c}
+body{background:radial-gradient(900px 600px at 85% 0,#3a0f5e88,transparent 70%),radial-gradient(800px 600px at 0 35%,#06305a77,transparent 70%),var(--bg)}
+.faisceaux{position:fixed;inset:-20% 0 0;z-index:-1;pointer-events:none;background:conic-gradient(from 160deg at 20% 0,transparent,#ff2fb322 8deg,transparent 18deg),conic-gradient(from 165deg at 80% 0,transparent,#00b6ff22 8deg,transparent 18deg);animation:balaie 9s ease-in-out infinite alternate}
+@keyframes balaie{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+nav{background:#07040fb8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h1,header h1,section h2{font-family:Anton,Unbounded,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+header h1{font-size:clamp(3rem,9vw,6.4rem);line-height:1.02}
+main h1{font-size:clamp(2.6rem,8vw,4.5rem)}
+section h2{font-size:clamp(2.2rem,6vw,3.6rem)}
+.grad{background-size:200% 100%;animation:coule 6s linear infinite alternate}
+@keyframes coule{to{background-position:100% 0}}
+.btn{box-shadow:0 6px 26px #ff2fb340;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px #ff2fb377}
+.btn.alt{box-shadow:none;background:#ffffff08}
+.btn:focus-visible,.pop-x:focus-visible,.rebours:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.card{position:relative;backdrop-filter:blur(8px);background:radial-gradient(260px circle at var(--x,50%) var(--y,-40%),#ff2fb326,transparent 70%),var(--card)}
+.shop{border:1px solid #ffffff26;box-shadow:0 20px 70px #5a1a9055}
+.bande{overflow:hidden;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow));color:#14081f;font:400 1rem Anton,sans-serif;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.piste{display:inline-flex;animation:defilement 45s linear infinite}
+.piste span{padding:5px 0}.piste span::after{content:"✦";margin:0 22px}
+@keyframes defilement{to{transform:translateX(-50%)}}
+.rebours{display:block;margin-top:28px;text-decoration:none}
+.rebours small{display:block;color:var(--mut);font-weight:600;margin-bottom:8px}
+.rebours div{display:flex;gap:10px;font:400 1.6rem Anton,sans-serif}
+.rebours span{min-width:72px;text-align:center;padding:8px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.rebours b{display:block;font-weight:400;font-size:2rem;line-height:1.2;color:var(--yellow);font-variant-numeric:tabular-nums}
+.rebours i{display:block;font:600 .75rem Manrope,sans-serif;color:var(--mut)}
+.badge{display:inline-block;margin:10px 10px 0 0;padding:4px 14px;border-radius:30px;background:var(--yellow);color:#14081f;font:400 1.1rem Anton,sans-serif}
+.event .btn.alt{margin-top:10px;padding:8px 16px;font-size:.9rem}
+.passes{margin-top:44px;color:var(--mut);font-size:1.2rem}
+.pop{margin:auto;padding:2px;border:0;border-radius:28px;width:min(92vw,430px);max-height:90vh;color:var(--txt);background:linear-gradient(135deg,var(--pink),var(--orange),var(--yellow),var(--blue));box-shadow:0 30px 90px #000c,0 0 60px #ff2fb355}
+.pop[open]{animation:surgit .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes surgit{from{opacity:0;transform:scale(.7) translateY(50px)}}
+.pop::backdrop{background:#05020bcc;backdrop-filter:blur(6px)}
+.pop-in{position:relative;text-align:center;padding:34px 24px 26px;border-radius:26px;background:radial-gradient(circle at 50% 0,#4a1575,#110823 70%);max-height:calc(90vh - 4px);overflow-y:auto}
+.pop h2{font:400 clamp(2rem,9vw,2.9rem)/1.1 Anton,sans-serif;text-transform:uppercase;margin:12px 0 8px}
+.pop p{color:#ddd5f5}
+.pop-badge{display:inline-block;padding:5px 18px;border-radius:30px;background:var(--yellow);color:#14081f;font:400 1.2rem Anton,sans-serif;letter-spacing:.08em}
+.pop-img{display:block;height:min(34vh,300px);width:auto;margin:0 auto 16px;border-radius:14px}
+.pop-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.pop-actions .btn{width:100%;text-align:center}
+.pop-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0008;color:#fff;font-size:1rem;cursor:pointer}
+@media(max-width:780px){.rebours div{justify-content:center;gap:7px}.rebours span{min-width:0;flex:1}}
