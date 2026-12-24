@@ -67,7 +67,7 @@ function popup({type,badge,titre,texte,image,actions}){
  d.showModal();
 }
 function suivant(){
- if(document.querySelector('dialog.pop[open]')||document.hidden||!window.HTMLDialogElement)return;
+ if(document.querySelector('dialog[open]')||document.hidden||!window.HTMLDialogElement)return;
  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return; // ne coupe pas un devis en cours
  if(BOUTIQUE.actif&&now()<=new Date(BOUTIQUE.fin+'T23:59')&&!vu(BOUTIQUE.id)){
   marquer(BOUTIQUE.id);
@@ -80,14 +80,27 @@ function suivant(){
   actions:[['Voir le programme',null,'evenements.html'],['🔔 Ajouter à mon agenda',()=>agenda(e)]]});
 }
 
-/* Habillage */
-const nav=document.querySelector('nav'),e=prochain();
-const bande=creer('div','bande');bande.setAttribute('aria-hidden','true');
-const piste=creer('div','piste','',bande);
-const mots=['Collection 2027 disponible',...(e?[e.nom+' · '+joli(e)]:[]),'Mariages · Anniversaires · Soirées','Grenoble (38)'];
-for(let i=0;i<4;i++)mots.forEach(m=>creer('span','',m,piste));
-nav.after(bande);
-creer('div','faisceaux','',document.body).setAttribute('aria-hidden','true');
+/* Décor de scène : structure alu, lyres, PAR LED, boule à facettes, piste */
+const hote=document.querySelector('header#top')||document.querySelector('main');
+if(hote){
+ const sc=creer('div','scene','');sc.setAttribute('aria-hidden','true');hote.prepend(sc);hote.classList.add('avec-scene');
+ creer('div','truss','',sc);
+ ['#ff2fb3','#00b6ff','#ffd600','#7ed957','#ff8a1f','#a45bff'].forEach((c,i)=>{
+  const l=creer('div','lyre','',sc);l.style.cssText='--c:'+c+';left:'+(6+i*17.6)+'%;--d:'+(-i*1.3)+'s;--a:'+(i<3?1:-1);
+  creer('i','pied','',l);const t=creer('div','tete','',l);creer('i','faisceau','',t);creer('i','corps','',t);
+ });
+ creer('div','boule','',sc);creer('div','fumee','',sc);creer('div','piste-led','',sc);
+ const par=creer('div','par','',sc);for(let i=0;i<14;i++)creer('i','',' ',par).style.animationDelay=(-i*.35)+'s';
+ ['g','d'].forEach(x=>{const h=creer('div','enceintes '+x,'',sc);creer('i','','',h);creer('i','','',h)});
+}
+
+/* Photos en grand */
+document.querySelectorAll('.galerie img').forEach(img=>{
+ img.tabIndex=0;img.setAttribute('role','button');
+ const ouvrir=()=>{const d=creer('dialog','vue','',document.body);const x=creer('button','pop-x','✕',d);x.setAttribute('aria-label','Fermer');const g=creer('img','','',d);g.src=img.src;g.alt=img.alt;d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()};
+ img.onclick=ouvrir;img.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ouvrir()}};
+});
+const e=prochain();
 
 const hero=document.querySelector('header#top');
 if(hero&&e){
